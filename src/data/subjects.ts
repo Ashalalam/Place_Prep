@@ -1,0 +1,313 @@
+import { SubjectId, SubjectMeta, TopicItem, WritingExercise, Priority } from '../types';
+
+export const SUBJECTS: Record<SubjectId, SubjectMeta> = {
+  quant: {
+    id: 'quant',
+    name: 'Quantitative Aptitude + DI',
+    shortName: 'Quant & DI',
+    description: 'Arithmetic, algebra, probability, and data interpretation charts & caselets.',
+    color: '#1E3A8A',
+    badgeBg: 'bg-blue-50',
+    badgeText: 'text-blue-800',
+  },
+  reasoning: {
+    id: 'reasoning',
+    name: 'Logical Reasoning',
+    shortName: 'Reasoning',
+    description: 'Series, arrangements, syllogisms, puzzles, and analytical reasoning.',
+    color: '#0F766E',
+    badgeBg: 'bg-teal-50',
+    badgeText: 'text-teal-800',
+  },
+  verbal: {
+    id: 'verbal',
+    name: 'Verbal Ability',
+    shortName: 'Verbal',
+    description: 'Reading comprehension, grammar accuracy, para jumbles, and vocabulary.',
+    color: '#0369A1',
+    badgeBg: 'bg-sky-50',
+    badgeText: 'text-sky-800',
+  },
+  writing: {
+    id: 'writing',
+    name: 'English Writing & Communication',
+    shortName: 'Writing',
+    description: 'Formal emails, essays, summarization, and structured written responses.',
+    color: '#4338CA',
+    badgeBg: 'bg-indigo-50',
+    badgeText: 'text-indigo-800',
+  },
+  java: {
+    id: 'java',
+    name: 'Java Programming & Pseudocode',
+    shortName: 'Java & Pseudo',
+    description: 'Core Java syntax, OOP concepts, and output-tracing pseudocode mastery.',
+    color: '#B45309',
+    badgeBg: 'bg-amber-50',
+    badgeText: 'text-amber-800',
+  },
+  dsa: {
+    id: 'dsa',
+    name: 'DSA & Coding Practice',
+    shortName: 'DSA & Coding',
+    description: 'Problem solving across arrays, strings, hashing, recursion, and PrepInsta sets.',
+    color: '#047857',
+    badgeBg: 'bg-emerald-50',
+    badgeText: 'text-emerald-800',
+  },
+  core_cs: {
+    id: 'core_cs',
+    name: 'Core CS + Technical MCQs',
+    shortName: 'Core CS',
+    description: 'OOPS, DBMS, Operating Systems, Computer Networks, and Java MCQs.',
+    color: '#334155',
+    badgeBg: 'bg-slate-100',
+    badgeText: 'text-slate-800',
+  },
+};
+
+export const SUBJECT_LIST: SubjectMeta[] = Object.values(SUBJECTS);
+
+function makeTopic(
+  id: string,
+  subjectId: SubjectId,
+  name: string,
+  priority: Priority,
+  targetQuestions: number,
+  subCategory?: string
+): TopicItem {
+  return {
+    id,
+    subjectId,
+    subCategory,
+    name,
+    priority,
+    status: 'Not Started',
+    targetQuestions,
+    attempted: 0,
+    correct: 0,
+    timeSpentMinutes: 0,
+    notes: '',
+    revisionStatus: 'None',
+    markedForRevision: false,
+    isCustom: false,
+  };
+}
+
+export const INITIAL_TOPICS: TopicItem[] = [
+  // 1. Quantitative Aptitude + DI
+  makeTopic('q-1', 'quant', 'Percentages', 'High', 30),
+  makeTopic('q-2', 'quant', 'Ratio and proportion', 'High', 30),
+  makeTopic('q-3', 'quant', 'Profit, loss and discount', 'High', 30),
+  makeTopic('q-4', 'quant', 'Averages', 'High', 25),
+  makeTopic('q-5', 'quant', 'Time and work', 'High', 30),
+  makeTopic('q-6', 'quant', 'Time, speed and distance', 'High', 30),
+  makeTopic('q-7', 'quant', 'Simple and compound interest', 'Medium', 25),
+  makeTopic('q-8', 'quant', 'Mixtures and allegations', 'Medium', 20),
+  makeTopic('q-9', 'quant', 'HCF and LCM', 'Medium', 25),
+  makeTopic('q-10', 'quant', 'Number system', 'High', 30),
+  makeTopic('q-11', 'quant', 'Probability', 'High', 25),
+  makeTopic('q-12', 'quant', 'Permutations and combinations', 'High', 25),
+  makeTopic('q-13', 'quant', 'Data interpretation: tables', 'High', 20),
+  makeTopic('q-14', 'quant', 'Data interpretation: bar graphs', 'High', 20),
+  makeTopic('q-15', 'quant', 'Data interpretation: pie charts', 'High', 20),
+  makeTopic('q-16', 'quant', 'Data interpretation: line graphs', 'Medium', 20),
+  makeTopic('q-17', 'quant', 'Data interpretation: caselets', 'Medium', 15),
+
+  // 2. Logical Reasoning
+  makeTopic('r-1', 'reasoning', 'Number series', 'High', 30),
+  makeTopic('r-2', 'reasoning', 'Alphabet series', 'Medium', 25),
+  makeTopic('r-3', 'reasoning', 'Coding-decoding', 'High', 30),
+  makeTopic('r-4', 'reasoning', 'Blood relations', 'High', 25),
+  makeTopic('r-5', 'reasoning', 'Directions', 'Medium', 25),
+  makeTopic('r-6', 'reasoning', 'Seating arrangements', 'High', 25),
+  makeTopic('r-7', 'reasoning', 'Syllogisms', 'High', 30),
+  makeTopic('r-8', 'reasoning', 'Statement and conclusion', 'High', 25),
+  makeTopic('r-9', 'reasoning', 'Statement and assumption', 'Medium', 25),
+  makeTopic('r-10', 'reasoning', 'Data sufficiency', 'High', 25),
+  makeTopic('r-11', 'reasoning', 'Puzzles', 'High', 20),
+  makeTopic('r-12', 'reasoning', 'Analogy', 'Low', 20),
+  makeTopic('r-13', 'reasoning', 'Ranking and ordering', 'Medium', 20),
+
+  // 3. Verbal Ability
+  makeTopic('v-1', 'verbal', 'Reading comprehension', 'High', 25),
+  makeTopic('v-2', 'verbal', 'Subject-verb agreement', 'High', 25),
+  makeTopic('v-3', 'verbal', 'Tenses', 'High', 25),
+  makeTopic('v-4', 'verbal', 'Articles', 'Medium', 20),
+  makeTopic('v-5', 'verbal', 'Prepositions', 'Medium', 25),
+  makeTopic('v-6', 'verbal', 'Error spotting', 'High', 30),
+  makeTopic('v-7', 'verbal', 'Sentence correction', 'High', 25),
+  makeTopic('v-8', 'verbal', 'Sentence completion', 'High', 25),
+  makeTopic('v-9', 'verbal', 'Para jumbles', 'High', 25),
+  makeTopic('v-10', 'verbal', 'Synonyms and antonyms', 'Medium', 30),
+  makeTopic('v-11', 'verbal', 'Vocabulary', 'Medium', 30),
+
+  // 4. English Writing and Communication
+  makeTopic('w-1', 'writing', 'Formal email writing', 'High', 5),
+  makeTopic('w-2', 'writing', 'Professional email replies', 'High', 5),
+  makeTopic('w-3', 'writing', 'Essay writing', 'Medium', 4),
+  makeTopic('w-4', 'writing', 'Short paragraphs', 'Medium', 5),
+  makeTopic('w-5', 'writing', 'Passage summarization', 'Medium', 4),
+  makeTopic('w-6', 'writing', 'Sentence reconstruction', 'High', 10),
+
+  // 5. Java Programming and Pseudocode (Java)
+  makeTopic('j-1', 'java', 'Variables and data types', 'High', 15, 'Java'),
+  makeTopic('j-2', 'java', 'Operators', 'High', 15, 'Java'),
+  makeTopic('j-3', 'java', 'Input/output', 'Medium', 10, 'Java'),
+  makeTopic('j-4', 'java', 'If-else', 'High', 15, 'Java'),
+  makeTopic('j-5', 'java', 'Loops', 'High', 20, 'Java'),
+  makeTopic('j-6', 'java', 'Nested loops', 'High', 15, 'Java'),
+  makeTopic('j-7', 'java', 'Methods', 'High', 15, 'Java'),
+  makeTopic('j-8', 'java', 'Arrays', 'High', 20, 'Java'),
+  makeTopic('j-9', 'java', 'Strings', 'High', 20, 'Java'),
+  makeTopic('j-10', 'java', 'Classes and objects', 'High', 15, 'Java'),
+  makeTopic('j-11', 'java', 'Inheritance', 'High', 15, 'Java'),
+  makeTopic('j-12', 'java', 'Polymorphism', 'High', 15, 'Java'),
+  makeTopic('j-13', 'java', 'Encapsulation', 'Medium', 10, 'Java'),
+  makeTopic('j-14', 'java', 'Abstraction', 'Medium', 10, 'Java'),
+  makeTopic('j-15', 'java', 'Exception handling', 'High', 15, 'Java'),
+
+  // 5. Java Programming and Pseudocode (Pseudocode)
+  makeTopic('jp-1', 'java', 'Variables and operators', 'High', 20, 'Pseudocode'),
+  makeTopic('jp-2', 'java', 'Conditional statements', 'High', 20, 'Pseudocode'),
+  makeTopic('jp-3', 'java', 'Loop tracing', 'High', 25, 'Pseudocode'),
+  makeTopic('jp-4', 'java', 'Nested loops', 'High', 20, 'Pseudocode'),
+  makeTopic('jp-5', 'java', 'Arrays', 'High', 20, 'Pseudocode'),
+  makeTopic('jp-6', 'java', 'Strings', 'Medium', 15, 'Pseudocode'),
+  makeTopic('jp-7', 'java', 'Functions', 'High', 20, 'Pseudocode'),
+  makeTopic('jp-8', 'java', 'Recursion', 'High', 20, 'Pseudocode'),
+  makeTopic('jp-9', 'java', 'Output prediction', 'High', 25, 'Pseudocode'),
+
+  // 6. DSA and Coding Practice
+  makeTopic('d-1', 'dsa', 'Number programs', 'High', 15),
+  makeTopic('d-2', 'dsa', 'Arrays', 'High', 25),
+  makeTopic('d-3', 'dsa', 'Strings', 'High', 20),
+  makeTopic('d-4', 'dsa', 'Searching', 'High', 12),
+  makeTopic('d-5', 'dsa', 'Sorting', 'High', 12),
+  makeTopic('d-6', 'dsa', 'HashMaps', 'High', 15),
+  makeTopic('d-7', 'dsa', 'Frequency counting', 'High', 12),
+  makeTopic('d-8', 'dsa', 'Two pointers', 'High', 12),
+  makeTopic('d-9', 'dsa', 'Recursion', 'Medium', 12),
+  makeTopic('d-10', 'dsa', 'Stack', 'Medium', 10),
+  makeTopic('d-11', 'dsa', 'Queue', 'Medium', 10),
+  makeTopic('d-12', 'dsa', 'Basic complexity analysis', 'High', 10),
+
+  // 7. Core CS + Technical MCQs (OOPS)
+  makeTopic('cs-o1', 'core_cs', 'Classes and objects', 'High', 20, 'OOPS'),
+  makeTopic('cs-o2', 'core_cs', 'Four pillars', 'High', 20, 'OOPS'),
+  makeTopic('cs-o3', 'core_cs', 'Constructors', 'High', 15, 'OOPS'),
+  makeTopic('cs-o4', 'core_cs', 'Overloading and overriding', 'High', 20, 'OOPS'),
+  makeTopic('cs-o5', 'core_cs', 'Inheritance', 'High', 20, 'OOPS'),
+  makeTopic('cs-o6', 'core_cs', 'Interfaces', 'Medium', 15, 'OOPS'),
+
+  // Core CS (DBMS)
+  makeTopic('cs-d1', 'core_cs', 'Keys', 'High', 20, 'DBMS'),
+  makeTopic('cs-d2', 'core_cs', 'Normalization', 'High', 20, 'DBMS'),
+  makeTopic('cs-d3', 'core_cs', 'Joins', 'High', 20, 'DBMS'),
+  makeTopic('cs-d4', 'core_cs', 'SQL queries', 'High', 25, 'DBMS'),
+  makeTopic('cs-d5', 'core_cs', 'Transactions', 'Medium', 15, 'DBMS'),
+  makeTopic('cs-d6', 'core_cs', 'ACID properties', 'High', 15, 'DBMS'),
+
+  // Core CS (OS)
+  makeTopic('cs-os1', 'core_cs', 'Process and thread', 'High', 20, 'OS'),
+  makeTopic('cs-os2', 'core_cs', 'Scheduling', 'High', 20, 'OS'),
+  makeTopic('cs-os3', 'core_cs', 'Deadlocks', 'High', 20, 'OS'),
+  makeTopic('cs-os4', 'core_cs', 'Memory management', 'Medium', 15, 'OS'),
+  makeTopic('cs-os5', 'core_cs', 'Paging', 'Medium', 15, 'OS'),
+
+  // Core CS (CN)
+  makeTopic('cs-cn1', 'core_cs', 'OSI model', 'High', 20, 'CN'),
+  makeTopic('cs-cn2', 'core_cs', 'TCP/IP', 'High', 20, 'CN'),
+  makeTopic('cs-cn3', 'core_cs', 'HTTP/HTTPS', 'Medium', 15, 'CN'),
+  makeTopic('cs-cn4', 'core_cs', 'DNS', 'Medium', 15, 'CN'),
+  makeTopic('cs-cn5', 'core_cs', 'IP addressing', 'Medium', 15, 'CN'),
+  makeTopic('cs-cn6', 'core_cs', 'TCP vs UDP', 'High', 15, 'CN'),
+
+  // Core CS (Java)
+  makeTopic('cs-j1', 'core_cs', 'OOPS', 'High', 20, 'Java'),
+  makeTopic('cs-j2', 'core_cs', 'Collections', 'High', 20, 'Java'),
+  makeTopic('cs-j3', 'core_cs', 'Exceptions', 'High', 15, 'Java'),
+  makeTopic('cs-j4', 'core_cs', 'Strings', 'High', 15, 'Java'),
+  makeTopic('cs-j5', 'core_cs', 'JVM basics', 'Medium', 15, 'Java'),
+];
+
+export const INITIAL_WRITING_EXERCISES: WritingExercise[] = [
+  {
+    id: 'we-1',
+    title: 'Formal Email: Project Deadline Extension Request',
+    category: 'Formal email writing',
+    prompt:
+      'Write a formal email to your project manager explaining a 2-day delay in API integration due to unexpected third-party schema changes, and propose a clear recovery timeline.',
+    content: '',
+    feedback: '',
+    needsImprovement: false,
+    completed: false,
+    wordCountTarget: 150,
+    timeSpentMinutes: 0,
+  },
+  {
+    id: 'we-2',
+    title: 'Professional Email Reply: Interview Scheduling Confirmation',
+    category: 'Professional email replies',
+    prompt:
+      'Reply professionally to an HR recruiter confirming your availability for a technical interview slot, asking politely about the round format, and attaching updated academic transcripts.',
+    content: '',
+    feedback: '',
+    needsImprovement: false,
+    completed: false,
+    wordCountTarget: 120,
+    timeSpentMinutes: 0,
+  },
+  {
+    id: 'we-3',
+    title: 'Essay: AI Automation and Entry-Level Software Engineering',
+    category: 'Essay writing',
+    prompt:
+      'Write a structured 200-word essay discussing how AI coding assistants change the core skills expected from computer science graduates.',
+    content: '',
+    feedback: '',
+    needsImprovement: false,
+    completed: false,
+    wordCountTarget: 200,
+    timeSpentMinutes: 0,
+  },
+  {
+    id: 'we-4',
+    title: 'Short Paragraph: Teamwork During a Technical Hackathon',
+    category: 'Short paragraphs',
+    prompt:
+      'Describe in one concise, impactful paragraph how you resolved a technical disagreement or bottleneck while working under time pressure.',
+    content: '',
+    feedback: '',
+    needsImprovement: false,
+    completed: false,
+    wordCountTarget: 100,
+    timeSpentMinutes: 0,
+  },
+  {
+    id: 'we-5',
+    title: 'Passage Summarization: Cloud-Native Microservices Trade-offs',
+    category: 'Passage summarization',
+    prompt:
+      'Summarize the key advantages (independent scaling, fault isolation) and operational costs (distributed tracing, network latency, eventual consistency) of migrating a monolith to microservices in under 90 words.',
+    content: '',
+    feedback: '',
+    needsImprovement: false,
+    completed: false,
+    wordCountTarget: 90,
+    timeSpentMinutes: 0,
+  },
+  {
+    id: 'we-6',
+    title: 'Sentence Reconstruction: Clarity & Active Voice Drills',
+    category: 'Sentence reconstruction',
+    prompt:
+      'Rewrite 5 wordy passive-voice technical sentences into crisp, active-voice engineering statements suitable for placement assessments and client communication.',
+    content: '',
+    feedback: '',
+    needsImprovement: false,
+    completed: false,
+    wordCountTarget: 100,
+    timeSpentMinutes: 0,
+  },
+];
